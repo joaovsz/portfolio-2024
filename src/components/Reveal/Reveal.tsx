@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import styles from "./Reveal.module.css";
 
 interface RevealProps {
@@ -7,44 +7,21 @@ interface RevealProps {
 }
 
 export const Reveal = ({ children, className = "" }: RevealProps) => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const node = ref.current;
-
-    if (!node) {
-      return;
-    }
-
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (media.matches) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.16 }
-    );
-
-    observer.observe(node);
-
-    return () => observer.disconnect();
-  }, []);
+  if (shouldReduceMotion) {
+    return <div className={`${styles.reveal} ${styles.visible} ${className}`}>{children}</div>;
+  }
 
   return (
-    <div
-      ref={ref}
-      className={`${styles.reveal} ${visible ? styles.visible : ""} ${className}`}
+    <motion.div
+      className={`${styles.reveal} ${className}`}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
