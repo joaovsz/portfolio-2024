@@ -12,8 +12,11 @@ export const Header = () => {
   return (
     <header className={styles.header}>
       <a className={styles.brand} href="#home" aria-label="Ir para o topo">
-        <span>JV</span>
-        <strong>João Vitor</strong>
+        <img
+          className={styles.logo}
+          src="/blackLogo.svg"
+          alt="Logo João Vitor"
+        />
       </a>
 
       <nav className={styles.nav}>

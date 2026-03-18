@@ -75,6 +75,11 @@ const projectTechColors: Record<string, string> = {
   "GitHub API": "#8d98a6",
 };
 
+const getExperienceDisplayTitle = (title: string) =>
+  title
+    .replace(/\s*-\s*(Júnior|Junior|Pleno|Sênior|Senior)$/i, "")
+    .replace(/\s+(Júnior|Junior|Pleno|Sênior|Senior)$/i, "");
+
 function App() {
   return (
     <div className={styles.pageShell}>
@@ -87,8 +92,7 @@ function App() {
             <div className={styles.heroCopy}>
               <span className={styles.eyebrow}>Portfolio 2026</span>
               <h1 className={styles.heroTitle}>
-                {profile.name}
-                <span>{profile.role}</span>
+                {profile.role}
               </h1>
               <p className={styles.heroDescription}>{profile.intro}</p>
 
@@ -218,19 +222,30 @@ function App() {
 
           <div className={styles.timeline}>
             {experienceItems.map((item) => (
-              <Reveal key={item.title} className={styles.timelineCard}>
-                <div className={styles.timelineMeta}>
-                  <span>{item.period}</span>
-                  <span>{item.type}</span>
+              <Reveal
+                key={`${item.title}-${item.company}-${item.period}`}
+                className={styles.timelineCard}
+              >
+                <div className={styles.timelineCardHeader}>
+                  <div>
+                    <h3>{getExperienceDisplayTitle(item.title)}</h3>
+                    <p className={styles.companyName}>{item.company}</p>
+                    <p className={styles.companyMeta}>
+                      <span>{item.type}</span>
+                      <span>{item.period}</span>
+                    </p>
+                  </div>
                 </div>
-                <h3>{item.title}</h3>
-                <p className={styles.companyName}>{item.company}</p>
-                <p className={styles.timelineDescription}>{item.description}</p>
-                <ul className={styles.timelineList}>
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
+
+                <div className={styles.timelineCardBody}>
+                  <p className={styles.timelineDescription}>{item.description}</p>
+                  <ul className={styles.timelineList}>
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className={styles.experienceSkills}>
                   {item.stack.map((tech) => {
                     const Icon = techIcons[tech.icon as keyof typeof techIcons];
