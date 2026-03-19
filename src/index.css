@@ -3,7 +3,7 @@
 :root {
   font-family: "Instrument Sans", sans-serif;
   --font-display: "Chakra Petch", sans-serif;
-  --snap-offset: clamp(6rem, 8vw, 7rem);
+  --snap-offset: clamp(3rem, 5vw, 4.5rem);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;

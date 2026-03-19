@@ -40,7 +40,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: auto;
-  padding: 2.25rem 0 1.5rem;
+  padding: 1rem 0 1.5rem;
 }
 
 .heroGlow {
@@ -471,8 +471,7 @@
   gap: 1rem;
   border: none;
   padding: 1.4rem 1.2rem 1.15rem;
-  min-height: 640px;
-  max-height: 660px;
+  min-height: 0;
   height: 100%;
   background: linear-gradient(145deg, #fafcff, #eff4f8);
   box-shadow: 22px 22px 40px rgba(220, 227, 238, 0.78), -22px -22px 40px rgba(255, 255, 255, 0.96);
@@ -533,7 +532,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  align-self: end;
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .skillBadge {
@@ -714,7 +714,7 @@
   }
 
   .heroSection {
-    padding-top: 1.5rem;
+    padding-top: 0.5rem;
   }
 
   .contentSection,
@@ -757,6 +757,21 @@
     display: flex;
     flex-direction: column;
   }
+
+  .timelineCard {
+    gap: 1.15rem;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .experienceSkills {
+    gap: 0.6rem;
+  }
+
+  .skillBadge {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 @media screen and (max-width: 540px) {
@@ -773,5 +788,46 @@
   .secondaryButton,
   .projectActions a {
     width: 100%;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.35rem, 12vw, 3.4rem);
+  }
+
+  .heroDescription,
+  .sectionHeader p,
+  .storyCard p,
+  .skillCard p,
+  .timelineDescription,
+  .projectBody p,
+  .contactCard p,
+  .panelHeader p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .pillGrid,
+  .highlightList,
+  .projectActions,
+  .ctaRow {
+    gap: 0.65rem;
+  }
+
+  .pill,
+  .skillBadge {
+    font-size: 0.88rem;
+  }
+
+  .projectCarouselCard,
+  .heroPanel,
+  .contactCard,
+  .timelineCard,
+  .storyCard,
+  .skillCard {
+    padding: 1rem;
+  }
+
+  .projectImageWrap {
+    min-height: 14rem;
   }
 }

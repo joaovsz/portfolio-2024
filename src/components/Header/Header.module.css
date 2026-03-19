@@ -1,6 +1,5 @@
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -106,7 +105,7 @@
     width: calc(100% - 1.25rem);
     flex-wrap: wrap;
     justify-content: center;
-    padding: 0.95rem 1rem;
+    padding: 0.95rem 1rem 0.35rem;
   }
 
   .nav {
@@ -122,6 +121,23 @@
 }
 
 @media screen and (max-width: 540px) {
+  .header {
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .nav ul {
+    gap: 0.65rem;
+  }
+
+  .nav a {
+    padding: 0.7rem 0.85rem;
+  }
+
   .cta {
     width: 100%;
     justify-content: center;

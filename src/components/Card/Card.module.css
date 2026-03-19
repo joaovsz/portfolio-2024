@@ -1,10 +1,11 @@
 .card {
   color: white;
-  min-width: 400px;
+  position: relative;
+  min-width: 0;
   max-width: 100%;
   width: 100%;
   min-height: 240px;
-  height: 320px;
+  height: auto;
   border-radius: 0.2rem;
   background: rgba(0, 0, 0, 0.33);
   background-image: radial-gradient(
@@ -40,23 +41,23 @@ h3 {
   font-weight: 600;
   font-size: 15px;
   max-width: 100%;
+  margin-bottom: 0;
 }
 .icons {
-  position: absolute;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  bottom: 1rem;
-  right: 2rem;
+  margin-top: auto;
 }
 @media screen and (max-width: 425px) {
   .card {
-    min-width: 250px;
-    width: 250px;
-    max-width: 250px;
-    margin: 0 2rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
     padding: 1rem;
-    height: 400px;
+    min-height: 0;
   }
   .card .title {
     font-size: 20px;
@@ -65,7 +66,6 @@ h3 {
     font-size: 13px;
   }
   .icons {
-    bottom: 1rem;
-    left: 3.3rem;
+    justify-content: flex-start;
   }
 }
